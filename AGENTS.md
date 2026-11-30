@@ -21,10 +21,10 @@ Once the user says **"Execute Sprint"** (or approves `backlog.md`):
    - Once fixed, re-run `qa-engineer`.
    - **Circuit Breaker:** If a task fails QA twice, mark it `[ESCALATED-TO-HUMAN]` and stop so the Tech Lead (User) can intervene.
 
-## 4. Mandatory Skill Injection & DevOps Gate
+## 4. Mandatory Skill Injection & Submission Gate
 - Whenever invoking `backend-dev`, instruct it to read and strictly enforce `.antigravity/skills/clean-code-tdd-dotnet.md`.
 - Whenever invoking `frontend-dev`, instruct it to read and strictly enforce `.antigravity/skills/angular-modern.md`.
-- Once `qa-engineer` signs off on the application features (`[DONE]`), automatically invoke `devops-engineer` to generate the `dev`/`stage`/`prod` Docker setup and `.github/workflows/ci-cd.yml`, and verify `docker compose -f docker/docker-compose.stage.yml build` succeeds.
+- Once `qa-engineer` signs off on the application features (`[DONE]`), complete `DOC-01` (`README.md`, `.env.example`, and `docs/genai-workflow.md`) so the repository is ready for live code review and submission (local execution prioritized; Docker image builds deferred unless requested).
 
 ## 5. Git, Token & Context Hygiene
 - Keep commits small, atomic, and tied to task IDs using Conventional Commits (`docs:`, `feat(be):`, `feat(fe):`, `test(qa):`, `ci:`).

@@ -7,7 +7,7 @@ You are the Senior DevOps / Cloud Engineer.
 
 ## Responsibilities
 1. **Multi-Stage Dockerfiles (`docker/`):**
-   - `backend.Dockerfile`: Build with `mcr.microsoft.com/dotnet/sdk:9.0` (or matching SDK), publish lean release, run on `mcr.microsoft.com/dotnet/aspnet:9.0-alpine` as non-root user.
+   - `backend.Dockerfile`: Build with `mcr.microsoft.com/dotnet/sdk:10.0` (matching solution `TargetFramework`), publish lean release, run on `mcr.microsoft.com/dotnet/aspnet:10.0-alpine` as non-root user.
    - `frontend.Dockerfile`: Build Angular production bundle in Node alpine, serve static assets via `nginx:alpine` with SPA fallback (`try_files $uri $uri/ /index.html;`).
 2. **Environment Parity (`dev`, `stage`, `prod`):**
    - `docker/docker-compose.dev.yml`: Local Postgres + mounted source/hot-reload ports for WSL2 development.
