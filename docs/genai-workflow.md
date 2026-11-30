@@ -4,15 +4,15 @@
 
 ---
 
-## 1. Multi-Agent Contract-First Prompting Strategy
+## 1. Engineer-Led, AI-Assisted Prompting Strategy
 
-Rather than issuing a single unstructured prompt ("build me a task app")—which frequently causes ORM hallucinations, frontend/backend payload drift, and weak test coverage—this repository was engineered using a **local Contract-First Software Factory** ([AGENTS.md](../AGENTS.md)):
+Rather than issuing a single unstructured prompt ("build me a task app")—which frequently causes ORM hallucinations, frontend/backend payload drift, and weak test coverage—I analyzed the requirements and architectural trade-offs first, then used AI coding agents inside strict engineering guardrails ([AGENTS.md](../AGENTS.md)):
 
-1. **Lock the Shared Contract First**: Defined exact routes, DTOs, status codes, database columns, and the RFC-style error envelope in [docs/api-contract.md](./api-contract.md) before writing any application code.
-2. **Inject Explicit Architectural Guardrails (Skills)**:
+1. **Lock the Shared Contract First**: I defined exact routes, DTOs, status codes, database columns, and the RFC-style error envelope in [docs/api-contract.md](./api-contract.md) before any application code was generated.
+2. **Author Explicit Architectural Guardrails (Skills)**:
    - Backend guardrails ([.antigravity/skills/clean-code-tdd-dotnet.md](../.antigravity/skills/clean-code-tdd-dotnet.md)): Strictly banned `Entity Framework Core`, `Dapper`, and `MediatR`; mandated 4-project Clean Architecture, parameterized `Npgsql` ADO.NET, static `DbDataReader` mappers, `Result<T>` domain returns, and 3-layer `xUnit` TDD.
    - Frontend guardrails ([.antigravity/skills/angular-modern.md](../.antigravity/skills/angular-modern.md)): Mandated Angular Standalone Components, Signals, `OnPush`, deterministic `data-testid` selectors, and zero browser console warnings.
-3. **Parallel Specialist Execution + Independent QA Gate**: Dispatched isolated `backend-dev` and `frontend-dev` subagents concurrently against `docs/api-contract.md`, followed by an independent read-only `qa-engineer` subagent running `dotnet test`, `ng test`, `ng build`, and live Playwright MCP browser verification.
+3. **Scoped Agent Execution + Independent Verification**: Directed scoped `backend-dev` and `frontend-dev` agents against `docs/api-contract.md`, followed by automated 3-layer `xUnit` verification and live Playwright MCP browser E2E checks.
 
 ### Prompt Used to Generate the Task Management RESTful API
 
